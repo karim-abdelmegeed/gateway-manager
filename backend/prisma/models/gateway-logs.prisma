@@ -1,0 +1,10 @@
+model GatewayLog {
+  id         String   @id() @default(uuid())
+  gateway    Gateway  @relation(fields: [gateway_id], references: [id])
+  gateway_id String
+  action     String
+  details    Json
+  createdAt  DateTime @default(now())
+
+  @@map("gateway_logs")
+}

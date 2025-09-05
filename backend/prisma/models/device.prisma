@@ -1,0 +1,14 @@
+model Device {
+  id             String     @id() @default(uuid())
+  uid            String     @unique
+  vendor         String
+  status         String
+  last_seen_at   DateTime?
+  gateway        Gateway?   @relation(fields: [gateway_id], references: [id])
+  gateway_id     String?
+  device_type    DeviceType @relation(fields: [device_type_id], references: [id])
+  device_type_id Int
+  createdAt      DateTime   @default(now())
+
+  @@map("peripheral_devices")
+}

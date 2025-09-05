@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:latest
+    container_name: gateway-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: gateway_db
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+    ports:
+      - '5432:5432'
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
+    networks:
+      - gateway
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: app-backend
+    environment:
+      DATABASE_URL: postgresql://admin:admin@postgres:5432/gateway_db
+      API_PORT: 3000
+    volumes:
+      - ./backend:/app
+    ports:
+      - '3000:3000'
+    depends_on:
+      - postgres
+    networks:
+      - gateway
+    command: sh -c "npx prisma migrate deploy && npm run start:dev"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: app-frontend
+    restart: unless-stopped
+    volumes:
+      - ./frontend:/app
+    ports:
+      - '8080:8080'
+    depends_on:
+      - backend
+    networks:
+      - gateway
+
+volumes:
+  postgres_data:
+
+networks:
+  gateway:

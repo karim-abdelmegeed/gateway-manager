@@ -1,0 +1,7 @@
+model DeviceType {
+  id     Int      @id() @default(autoincrement())
+  name   String
+  device Device[]
+
+  @@map("device_types")
+}

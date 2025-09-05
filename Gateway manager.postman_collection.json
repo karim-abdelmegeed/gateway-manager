@@ -1,0 +1,199 @@
+{
+	"info": {
+		"_postman_id": "aa2f75d2-6600-4ae5-8335-428c3b3b653b",
+		"name": "Gateway manager",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "502739",
+		"_collection_link": "https://syaltech.postman.co/workspace/My-Workspace~f40c3e76-a5e8-4b3b-8da1-7e886a20df5a/collection/502739-aa2f75d2-6600-4ae5-8335-428c3b3b653b?action=share&source=collection_link&creator=502739"
+	},
+	"item": [
+		{
+			"name": "Gateways",
+			"item": [
+				{
+					"name": "Create",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"serial_number\": \"GW-1140\",\n  \"name\": \"Main Gateway\",\n  \"ipv4_address\": \"192.168.00.44\",\n  \"location\": null,\n  \"status\": \"active\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api_url}}/gateways",
+							"host": [
+								"{{api_url}}"
+							],
+							"path": [
+								"gateways"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Gateway device",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"uid\": \"dev-124161\",\n  \"vendor\": \"Cisco Systems\",\n  \"device_type_id\": 2,\n  \"status\": \"offline\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api_url}}/gateways/69543f4d-f05d-4053-b93a-06327501f5a3/devices",
+							"host": [
+								"{{api_url}}"
+							],
+							"path": [
+								"gateways",
+								"69543f4d-f05d-4053-b93a-06327501f5a3",
+								"devices"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Secondary Gateway\",\n  \"ipv4_address\": \"192.168.00.55\",\n  \"location\": null,\n  \"status\": \"active\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api_url}}/gateways/b948ae57-b583-4193-97b7-bdd930656095",
+							"host": [
+								"{{api_url}}"
+							],
+							"path": [
+								"gateways",
+								"b948ae57-b583-4193-97b7-bdd930656095"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{api_url}}/gateways",
+							"host": [
+								"{{api_url}}"
+							],
+							"path": [
+								"gateways"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Find By id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{api_url}}/gateways/3eb09820-ed46-43f4-b0da-68bfc74caa25",
+							"host": [
+								"{{api_url}}"
+							],
+							"path": [
+								"gateways",
+								"3eb09820-ed46-43f4-b0da-68bfc74caa25"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remove",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{api_url}}/gateways/73c2c693-9ab9-4a33-9f1f-d23bdeffe7e1",
+							"host": [
+								"{{api_url}}"
+							],
+							"path": [
+								"gateways",
+								"73c2c693-9ab9-4a33-9f1f-d23bdeffe7e1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "remove device from gateway",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{api_url}}/gateways/69543f4d-f05d-4053-b93a-06327501f5a3/devices/033bdd00-79cc-4a95-86fe-6584124dfc70",
+							"host": [
+								"{{api_url}}"
+							],
+							"path": [
+								"gateways",
+								"69543f4d-f05d-4053-b93a-06327501f5a3",
+								"devices",
+								"033bdd00-79cc-4a95-86fe-6584124dfc70"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "api_url",
+			"value": "localhost:3000",
+			"type": "string"
+		}
+	]
+}

@@ -1,0 +1,16 @@
+model Gateway {
+  id            String       @id() @default(uuid())
+  serial_number String       @unique
+  name          String
+  ipv4_address  String       @unique
+  status        String
+  location      String?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  gateway_logs  GatewayLog[]
+  device        Device[]
+  Tenant        Tenant?      @relation(fields: [tenantId], references: [id])
+  tenantId      String?
+
+  @@map("gateways")
+}

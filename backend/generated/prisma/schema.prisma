@@ -1,0 +1,74 @@
+model DeviceType {
+  id     Int      @id() @default(autoincrement())
+  name   String
+  device Device[]
+
+  @@map("device_types")
+}
+
+model Device {
+  id             String     @id() @default(uuid())
+  uid            String     @unique
+  vendor         String
+  status         String
+  last_seen_at   DateTime?
+  gateway        Gateway?   @relation(fields: [gateway_id], references: [id])
+  gateway_id     String?
+  device_type    DeviceType @relation(fields: [device_type_id], references: [id])
+  device_type_id Int
+  createdAt      DateTime   @default(now())
+
+  @@map("peripheral_devices")
+}
+
+model GatewayLog {
+  id         String   @id() @default(uuid())
+  gateway    Gateway  @relation(fields: [gateway_id], references: [id])
+  gateway_id String
+  action     String
+  details    Json
+  createdAt  DateTime @default(now())
+
+  @@map("gateway_logs")
+}
+
+model Gateway {
+  id            String       @id() @default(uuid())
+  serial_number String       @unique
+  name          String
+  ipv4_address  String       @unique
+  status        String
+  location      String?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  gateway_logs  GatewayLog[]
+  device        Device[]
+  Tenant        Tenant?      @relation(fields: [tenantId], references: [id])
+  tenantId      String?
+
+  @@map("gateways")
+}
+
+model Tenant {
+  id            String    @id() @default(uuid())
+  name          String
+  contact_email String
+  createdAt     DateTime  @default(now())
+  gateways      Gateway[]
+}
+
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
